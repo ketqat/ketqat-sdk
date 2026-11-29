@@ -19,6 +19,19 @@ COPY dist ./dist
 
 FROM node:22-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee AS runtime
 
+# The pinned base, and the newest node:22-slim as of 2026-11-29, ship Debian
+# 12.15 packages with fixable High findings: CVE-2025-6020 (libpam*, fixed in
+# 1.5.2-6+deb12u3) and CVE-2026-124851 (libzstd1, fixed in
+# 1.5.4+dfsg2-5+deb12u1). Take exactly those from bookworm-security; nothing is
+# installed that the base did not already have. Only this stage needs it: the
+# builder contributes node_modules and dist, never its OS layer. Remove this
+# step once the pinned base ships the fixed packages; the Trivy gate in ci.yml
+# says when.
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade \
+    libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 \
+ && rm -rf /var/lib/apt/lists/*
+
 # Package managers are build tools; production executes Node directly.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-* \
  && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
