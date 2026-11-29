@@ -189,9 +189,9 @@ def comparison_markdown(record: Mapping[str, Any]) -> str:
     if recommended:
         counts = recommended["gate_counts"]
         lines += [
-            f"**Selected: {_setting(recommended)}.** Infidelity {format_percent(recommended['infidelity'])} "
+            (f"**Selected: {_setting(recommended)}.** Infidelity {format_percent(recommended['infidelity'])} "
             f"(limit {limit * 100:.6g}%), {counts['total']} logical gates "
-            f"({counts['one_qubit']} one-qubit + {counts['two_qubit']} two-qubit).",
+            f"({counts['one_qubit']} one-qubit + {counts['two_qubit']} two-qubit)."),
             "",
         ]
     else:
@@ -204,11 +204,11 @@ def comparison_markdown(record: Mapping[str, Any]) -> str:
         + f" ({progress['executed']} run now, {progress['reused']} reused, {progress['failed']} failed, "
         f"{progress['not_run']} not run).",
         f"- Scope of the claim: {(selection.get('scope') or {}).get('claim', '')}",
-        f"- Model: `{physics['model']}`, {physics['qubits']} qubits, J = {physics['coupling']:g}, "
+        (f"- Model: `{physics['model']}`, {physics['qubits']} qubits, J = {physics['coupling']:g}, "
         f"h = {physics['field']:g}, t = {physics['time']:g}, {physics['boundary']} boundary, "
-        f"initial state `{physics['initial_state']}`.",
-        f"- Candidates: orders {record['candidateRange']['orders']}, steps "
-        f"{record['candidateRange']['steps_min']} to {record['candidateRange']['steps_max']}.",
+        f"initial state `{physics['initial_state']}`."),
+        (f"- Candidates: orders {record['candidateRange']['orders']}, steps "
+        f"{record['candidateRange']['steps_min']} to {record['candidateRange']['steps_max']}."),
         f"- Error: `{error['formula']}`; {error['threshold']}.",
         f"- Cost: {cost['counting']}. Zero angles: {cost['zero_angle_gates']}. Merging: {cost['merging']}.",
         f"- Not in the cost: {', '.join(cost['excludes'])}.",
@@ -230,11 +230,14 @@ def comparison_markdown(record: Mapping[str, Any]) -> str:
     if table:
         lines += ["## Rows the choice turns on", "", table, ""]
 
+    table_note = (
+        "Sorted by total logical gates. Infidelities are shown to four significant digits; the choice uses the "
+        "stored values in `experiment.json`."
+    )
     lines += [
         "## Every candidate",
         "",
-        "Sorted by total logical gates. Infidelities are shown to four significant digits; the choice uses the "
-        "stored values in `experiment.json`.",
+        table_note,
         "",
         "| Order | Steps | Total gates | 1-qubit | 2-qubit | Infidelity | Within limit | Status | Run ID |",
         "|---:|---:|---:|---:|---:|---:|---|---|---|",
@@ -254,6 +257,10 @@ def comparison_markdown(record: Mapping[str, Any]) -> str:
             f"{counts['two_qubit']} | {format_percent(candidate['infidelity']) if done else '-'} | {within} | "
             f"{status} | {candidate.get('run_id') or '-'} |"
         )
+    rerun_note = (
+        "`sh rerun.sh` (beside this file) runs the same specification and checks the fresh measurements against "
+        f"the saved ones: gate counts equal, infidelities within {record['reproducibility']['infidelity_abs_tolerance']:g}."
+    )
     lines += [
         "",
         "## Run it again",
@@ -262,8 +269,7 @@ def comparison_markdown(record: Mapping[str, Any]) -> str:
         rerun_command(record["spec"]),
         "```",
         "",
-        "`sh rerun.sh` (beside this file) runs the same specification and checks the fresh measurements against "
-        f"the saved ones: gate counts equal, infidelities within {record['reproducibility']['infidelity_abs_tolerance']:g}.",
+        rerun_note,
         "",
     ]
     return "\n".join(lines)

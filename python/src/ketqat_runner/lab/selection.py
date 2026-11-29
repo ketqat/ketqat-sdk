@@ -167,9 +167,9 @@ def select(candidates: Sequence[Mapping[str, Any]], max_error: float) -> dict[st
     }
 
     reason = [
-        f"{_name(recommended)} reaches {_percent(recommended['infidelity'])} (limit {_percent(max_error)}) with "
+        (f"{_name(recommended)} reaches {_percent(recommended['infidelity'])} (limit {_percent(max_error)}) with "
         f"{recommended_total} logical gates ({recommended['gate_counts']['one_qubit']} one-qubit, "
-        f"{recommended['gate_counts']['two_qubit']} two-qubit), the fewest of the {len(eligible)} eligible candidates."
+        f"{recommended['gate_counts']['two_qubit']} two-qubit), the fewest of the {len(eligible)} eligible candidates.")
     ]
     if selection["closest_cheaper_rejected"]:
         rejected = selection["closest_cheaper_rejected"]

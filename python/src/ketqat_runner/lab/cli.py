@@ -295,8 +295,8 @@ def _describe(report: dict[str, Any]) -> str:
         lines += [
             f"Recommended: order {headline['order']}, {headline['steps']} steps",
             f"Infidelity:  {headline['infidelity_percent']:.4g}%  (limit {headline['max_error'] * 100:.6g}%)",
-            f"Gates:       {headline['total_gates']} logical "
-            f"({headline['one_qubit_gates']} one-qubit + {headline['two_qubit_gates']} two-qubit)",
+            (f"Gates:       {headline['total_gates']} logical "
+            f"({headline['one_qubit_gates']} one-qubit + {headline['two_qubit_gates']} two-qubit)"),
         ]
     else:
         lines.append(f"Recommended: none ({report['outcome'] or 'not selected yet'})")

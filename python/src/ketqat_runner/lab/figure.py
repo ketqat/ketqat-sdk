@@ -116,8 +116,8 @@ def render_figure(record: Mapping[str, Any], parent: Mapping[str, Any] | None = 
     plot_top, plot_bottom = TOP, HEIGHT - BOTTOM
 
     parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" '
-        f'role="img" aria-labelledby="lab-title lab-desc">',
+        (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" '
+        f'role="img" aria-labelledby="lab-title lab-desc">'),
         f"<style>{STYLE}</style>",
         f'<rect class="surface" width="{WIDTH}" height="{HEIGHT}"/>',
     ]
