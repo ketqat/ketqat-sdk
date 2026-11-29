@@ -32,6 +32,17 @@ REQUIRED_CATALOG = {
     "catalog/__init__.py",
     "catalog/build.py",
 }
+# KetQat Lab. `ketqat lab ...` and the MCP Lab tools run from the installed package.
+REQUIRED_LAB = {
+    "lab/__init__.py",
+    "lab/cli.py",
+    "lab/experiment.py",
+    "lab/export.py",
+    "lab/figure.py",
+    "lab/gates.py",
+    "lab/selection.py",
+    "lab/store.py",
+}
 
 
 def fail(message: str) -> None:
@@ -73,6 +84,7 @@ def verify_wheel(wheel: Path, version: str) -> None:
         required.update(f"ketqat_runner/schemas/{name}" for name in REQUIRED_SCHEMAS)
         required.update(f"ketqat_runner/{name}" for name in REQUIRED_EXAMPLES)
         required.update(f"ketqat_runner/{name}" for name in REQUIRED_CATALOG)
+        required.update(f"ketqat_runner/{name}" for name in REQUIRED_LAB)
         missing = sorted(required - names)
         if missing:
             fail(f"{wheel.name} is missing required files: {missing}")
@@ -113,6 +125,7 @@ def verify_sdist(sdist: Path, version: str) -> None:
         required.update(f"{prefix}src/ketqat_runner/schemas/{name}" for name in REQUIRED_SCHEMAS)
         required.update(f"{prefix}src/ketqat_runner/{name}" for name in REQUIRED_EXAMPLES)
         required.update(f"{prefix}src/ketqat_runner/{name}" for name in REQUIRED_CATALOG)
+        required.update(f"{prefix}src/ketqat_runner/{name}" for name in REQUIRED_LAB)
         missing = sorted(required - names)
         if missing:
             fail(f"{sdist.name} is missing required files: {missing}")
