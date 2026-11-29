@@ -1,5 +1,6 @@
 import { inlineJsonSchema } from "../json-schema.js";
 import { MCP_TOOLS, callTool } from "./index.js";
+import { LAB_MCP_TOOLS, callLabTool, runLabCli, stopActiveLabRuns } from "./lab.js";
 import { SDK_VERSION } from "../version.js";
 /**
  * MCP stdio transport (ketqat-sdk#163).
@@ -22,10 +23,18 @@ import { SDK_VERSION } from "../version.js";
  * **Security.** stdio has no authentication and none is invented here: the
  * transport is a pipe between a parent and child process, and the client already
  * has whatever access the process does. Two consequences are enforced rather
- * than documented. Every tool is read-only, and a tool declaring otherwise is
- * refused at startup rather than served. And nothing is written to stdout except
- * protocol frames -- a stray `console.log` corrupts the stream, so diagnostics
- * go to stderr.
+ * than documented. Every tool in the default list is read-only, and a tool there
+ * declaring otherwise is refused at startup rather than served. And nothing is
+ * written to stdout except protocol frames -- a stray `console.log` corrupts the
+ * stream, so diagnostics go to stderr.
+ *
+ * **Lab mode (ketqat-sdk#309).** Started with `--lab`, the server additionally
+ * serves the tools in `lab.ts`, which run the local `ketqat lab` CLI and write
+ * experiment records under `KETQAT_HOME`. That is opt-in and separate on
+ * purpose: without the flag the tool list and every `readOnlyHint` are exactly
+ * what they were, and with it each added tool advertises `readOnlyHint: false`
+ * unless it only reads. Lab tools reach no network and nothing outside this
+ * machine, so the "must not be exposed over a network" rule below is unchanged.
  *
  * This must not be exposed over a network. There is no transport here that
  * could be, which is deliberate.
@@ -41,16 +50,8 @@ const INVALID_REQUEST = -32600;
 const METHOD_NOT_FOUND = -32601;
 const INVALID_PARAMS = -32602;
 const INTERNAL_ERROR = -32603;
-/**
- * JSON Schema for each tool, derived from its zod schema.
- *
- * Derived rather than written by hand. MCP clients need JSON Schema and this
- * package's source of truth is zod; maintaining both by hand would let them
- * drift, and a client would then be validating against something the handler
- * does not enforce.
- */
-export function toolManifest() {
-    return MCP_TOOLS.map((tool) => ({
+export function toolManifest(options = {}) {
+    const manifest = MCP_TOOLS.map((tool) => ({
         name: tool.name,
         title: tool.title,
         description: tool.description,
@@ -58,6 +59,21 @@ export function toolManifest() {
         // Advertised so a client can decide what to allow without calling it first.
         annotations: { readOnlyHint: tool.readOnly },
     }));
+    if (!options.lab)
+        return manifest;
+    return manifest.concat(LAB_MCP_TOOLS.map((tool) => ({
+        name: tool.name,
+        title: tool.title,
+        description: tool.description,
+        inputSchema: inlineJsonSchema(tool.inputSchema),
+        // Derived from the tool's declared side effects, never written separately.
+        annotations: {
+            readOnlyHint: tool.readOnly,
+            destructiveHint: tool.sideEffects.destructive,
+            idempotentHint: tool.sideEffects.idempotent,
+            openWorldHint: tool.sideEffects.network,
+        },
+    })));
 }
 function isToolError(value) {
     return typeof value === "object" && value !== null && "error" in value;
@@ -69,6 +85,29 @@ function isToolError(value) {
  * layer has no branching in it.
  */
 export function handleRequest(request) {
+    return handleRequestWith(request, {});
+}
+function toolResult(id, outcome) {
+    // A tool that rejects its input is a *successful* call reporting a
+    // failure, so it returns isError rather than a JSON-RPC error. Clients
+    // show tool errors to the model to recover from; protocol errors they
+    // treat as broken plumbing.
+    const failed = isToolError(outcome);
+    return {
+        jsonrpc: "2.0",
+        id,
+        result: {
+            content: [{ type: "text", text: JSON.stringify(outcome, null, 2) }],
+            structuredContent: failed ? undefined : outcome,
+            isError: failed,
+        },
+    };
+}
+/**
+ * `handleRequest` with options. Everything answers synchronously except a call
+ * to a Lab tool, which waits for a child process and returns a promise.
+ */
+export function handleRequestWith(request, options) {
     const id = request.id ?? null;
     // Notifications carry no id and must not be answered. Replying to one is a
     // protocol violation that some clients treat as fatal.
@@ -102,11 +141,22 @@ export function handleRequest(request) {
         case "ping":
             return isNotification ? null : { jsonrpc: "2.0", id, result: {} };
         case "tools/list":
-            return { jsonrpc: "2.0", id, result: { tools: toolManifest() } };
+            return { jsonrpc: "2.0", id, result: { tools: toolManifest({ lab: options.lab }) } };
         case "tools/call": {
             const params = request.params;
             if (!params?.name) {
                 return { jsonrpc: "2.0", id, error: { code: INVALID_PARAMS, message: "tools/call needs a tool name." } };
+            }
+            if (options.lab) {
+                const pending = callLabTool(params.name, params.arguments ?? {}, options.labRunner ?? runLabCli);
+                if (pending) {
+                    const name = params.name;
+                    return pending.then((outcome) => toolResult(id, outcome), (error) => ({
+                        jsonrpc: "2.0",
+                        id,
+                        error: { code: INTERNAL_ERROR, message: `${name} threw: ${error.message}` },
+                    }));
+                }
             }
             let outcome;
             try {
@@ -121,20 +171,7 @@ export function handleRequest(request) {
                     error: { code: INTERNAL_ERROR, message: `${params.name} threw: ${error.message}` },
                 };
             }
-            // A tool that rejects its input is a *successful* call reporting a
-            // failure, so it returns isError rather than a JSON-RPC error. Clients
-            // show tool errors to the model to recover from; protocol errors they
-            // treat as broken plumbing.
-            const failed = isToolError(outcome);
-            return {
-                jsonrpc: "2.0",
-                id,
-                result: {
-                    content: [{ type: "text", text: JSON.stringify(outcome, null, 2) }],
-                    structuredContent: failed ? undefined : outcome,
-                    isError: failed,
-                },
-            };
+            return toolResult(id, outcome);
         }
         default:
             if (isNotification)
@@ -165,6 +202,7 @@ export function serveStdio(options = {}) {
     }
     return new Promise((resolve, reject) => {
         let buffer = "";
+        const pending = new Set();
         const write = (response) => {
             output.write(`${JSON.stringify(response)}\n`);
         };
@@ -190,14 +228,32 @@ export function serveStdio(options = {}) {
                     write({ jsonrpc: "2.0", id: null, error: { code: PARSE_ERROR, message: "Invalid JSON." } });
                     continue;
                 }
-                const response = handleRequest(request);
-                if (response)
+                const response = handleRequestWith(request, options);
+                if (response instanceof Promise) {
+                    // Only a Lab tool call is asynchronous. Other requests keep being
+                    // answered while it runs, and its reply is written when it finishes.
+                    pending.add(response);
+                    void response.then((settled) => {
+                        pending.delete(response);
+                        write(settled);
+                    });
+                }
+                else if (response) {
                     write(response);
+                }
             }
         });
+        // When the client goes away, running Lab processes are asked to stop; each
+        // saves what it measured before exiting, and shutdown waits for that.
+        const finish = () => {
+            if (pending.size === 0)
+                return resolve();
+            stopActiveLabRuns();
+            void Promise.allSettled([...pending]).then(() => resolve());
+        };
         input.on("error", reject);
-        input.on("end", () => resolve());
-        input.on("close", () => resolve());
+        input.on("end", finish);
+        input.on("close", finish);
     });
 }
 //# sourceMappingURL=transport.js.map

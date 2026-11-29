@@ -52,6 +52,8 @@ KetQat servers; catalog products run on the user's machine.
 - Local TypeScript/Python runner support
 - The catalog product definitions (`catalog/`), their schema, the generated index, and the
   local catalog CLI (`ketqat catalog | runs | report`; `ketqat pro` is a deprecated no-op)
+- KetQat Lab (`ketqat lab`, `ketqat_runner.lab`, and the opt-in Lab tools of `ketqat-mcp --lab`):
+  local comparisons with a measured recommendation and saved, continuable experiments
 
 Adjacent responsibilities:
 
@@ -110,6 +112,11 @@ Inspect current code and tests instead of trusting stale documentation.
 - A catalog version's implementation never changes behaviour once released: same version,
   parameters and seed, same `resultSha256`. Changed behaviour is a new version.
 - Never commit a private key or secret.
+- KetQat Lab measures in the Python package only; an MCP Lab tool runs `ketqat lab` and relays
+  the result. Keep Lab tools out of `MCP_TOOLS` and behind `--lab`, declare what each one writes,
+  and state an optimum only among the candidates that completed. A change to how a candidate is
+  measured or counted bumps `LAB_IMPLEMENTATION_VERSION`, so saved measurements are not reused
+  across it.
 - Do not duplicate implementation behavior that belongs in `ketqat-web`.
 
 ## Security and scientific integrity

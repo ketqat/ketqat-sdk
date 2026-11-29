@@ -1,3 +1,4 @@
+import { type LabRunner } from "./lab.js";
 /**
  * MCP stdio transport (ketqat-sdk#163).
  *
@@ -19,10 +20,18 @@
  * **Security.** stdio has no authentication and none is invented here: the
  * transport is a pipe between a parent and child process, and the client already
  * has whatever access the process does. Two consequences are enforced rather
- * than documented. Every tool is read-only, and a tool declaring otherwise is
- * refused at startup rather than served. And nothing is written to stdout except
- * protocol frames -- a stray `console.log` corrupts the stream, so diagnostics
- * go to stderr.
+ * than documented. Every tool in the default list is read-only, and a tool there
+ * declaring otherwise is refused at startup rather than served. And nothing is
+ * written to stdout except protocol frames -- a stray `console.log` corrupts the
+ * stream, so diagnostics go to stderr.
+ *
+ * **Lab mode (ketqat-sdk#309).** Started with `--lab`, the server additionally
+ * serves the tools in `lab.ts`, which run the local `ketqat lab` CLI and write
+ * experiment records under `KETQAT_HOME`. That is opt-in and separate on
+ * purpose: without the flag the tool list and every `readOnlyHint` are exactly
+ * what they were, and with it each added tool advertises `readOnlyHint: false`
+ * unless it only reads. Lab tools reach no network and nothing outside this
+ * machine, so the "must not be exposed over a network" rule below is unchanged.
  *
  * This must not be exposed over a network. There is no transport here that
  * could be, which is deliberate.
@@ -60,14 +69,22 @@ type JsonRpcResponse = {
  * drift, and a client would then be validating against something the handler
  * does not enforce.
  */
-export declare function toolManifest(): Array<{
+export interface ToolAnnotations {
+    readOnlyHint: boolean;
+    destructiveHint?: boolean;
+    idempotentHint?: boolean;
+    openWorldHint?: boolean;
+}
+export interface ManifestOptions {
+    /** Also list the Lab tools. Off unless the server was started with `--lab`. */
+    lab?: boolean;
+}
+export declare function toolManifest(options?: ManifestOptions): Array<{
     name: string;
     title: string;
     description: string;
     inputSchema: unknown;
-    annotations: {
-        readOnlyHint: boolean;
-    };
+    annotations: ToolAnnotations;
 }>;
 /**
  * Handle one decoded request and return a response, or null for a notification.
@@ -76,6 +93,17 @@ export declare function toolManifest(): Array<{
  * layer has no branching in it.
  */
 export declare function handleRequest(request: JsonRpcRequest): JsonRpcResponse | null;
+export interface HandleOptions {
+    /** Serve the Lab tools as well. */
+    lab?: boolean;
+    /** How Lab tools start the Python CLI. Replaceable so tests need no Python. */
+    labRunner?: LabRunner;
+}
+/**
+ * `handleRequest` with options. Everything answers synchronously except a call
+ * to a Lab tool, which waits for a child process and returns a promise.
+ */
+export declare function handleRequestWith(request: JsonRpcRequest, options: HandleOptions): JsonRpcResponse | null | Promise<JsonRpcResponse>;
 /**
  * The parts of a readable stream this transport uses, declared structurally.
  *
@@ -93,7 +121,7 @@ export interface FrameInput {
 export interface FrameOutput {
     write(chunk: string): unknown;
 }
-export interface ServeOptions {
+export interface ServeOptions extends HandleOptions {
     input?: FrameInput;
     output?: FrameOutput;
     /** Diagnostics sink. Never stdout, which carries protocol frames only. */

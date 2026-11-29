@@ -28,6 +28,8 @@ def main() -> int:
     add_regression_parser(subcommands)
     from .catalog.cli import add_parsers as add_catalog_parsers
     add_catalog_parsers(subcommands)
+    from .lab.cli import add_parser as add_lab_parser
+    add_lab_parser(subcommands)
     run_parser = subcommands.add_parser("run", help="Run a KetQat experiment manifest locally.")
     run_parser.add_argument("manifest", help="Manifest file path or packaged example name.")
     run_parser.add_argument("--output", type=Path, required=True)
@@ -140,6 +142,10 @@ def main() -> int:
     if args.command in CATALOG_COMMANDS:
         from .catalog.cli import run as run_catalog_command
         return run_catalog_command(args)
+
+    if args.command == "lab":
+        from .lab.cli import run as run_lab_command
+        return run_lab_command(args)
 
     if args.command == "job":
         from .jobs import (

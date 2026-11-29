@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-labelledby="lab-title lab-desc">
+<style>
+  .surface { fill: #fcfcfb; }
+  .ink { fill: #0b0b0b; }
+  .ink2 { fill: #52514e; }
+  .muted { fill: #898781; }
+  .grid { stroke: #e1e0d9; stroke-width: 1; }
+  .axis { stroke: #c3c2b7; stroke-width: 1; }
+  .limit { stroke: #52514e; stroke-width: 1.5; }
+  .limit-previous { stroke: #898781; stroke-width: 1; }
+  .series-1 { stroke: #2a78d6; }
+  .series-2 { stroke: #eb6834; }
+  .mark-1 { fill: #2a78d6; }
+  .mark-2 { fill: #eb6834; }
+  .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .mark { stroke: #fcfcfb; stroke-width: 2; }
+  .ring { fill: none; stroke: #0b0b0b; stroke-width: 2; }
+  .ring-previous { fill: none; stroke: #898781; stroke-width: 1.5; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; }
+  .title { font-size: 15px; font-weight: 600; }
+  .tick { font-size: 11px; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #1a1a19; }
+    .ink { fill: #f0efec; }
+    .ink2 { fill: #c3c2b7; }
+    .grid { stroke: #2c2c2a; }
+    .axis { stroke: #383835; }
+    .limit { stroke: #c3c2b7; }
+    .series-1 { stroke: #3987e5; }
+    .series-2 { stroke: #d95926; }
+    .mark-1 { fill: #3987e5; }
+    .mark-2 { fill: #d95926; }
+    .mark { stroke: #1a1a19; }
+    .ring { stroke: #f0efec; }
+  }
+</style>
+<rect class="surface" width="860" height="500"/>
+<title id="lab-title">Trotter error against logical gate count: 4-qubit Ising chain (J=1, h=1, t=1, open)</title>
+<desc id="lab-desc">64 of 64 candidates measured; limit 0.1%; selected: second order, 5 steps, 39 gates, 0.05993%. Experiment lab-20261129T064304Z-a0332f99.</desc>
+<text class="ink title" x="76" y="28">Trotter error against logical gate count: 4-qubit Ising chain (J=1, h=1, t=1, open)</text>
+<text class="ink2" x="76" y="48">64 of 64 candidates measured; limit 0.1%; selected: second order, 5 steps, 39 gates, 0.05993%</text>
+<line class="line series-1" x1="76" y1="74" x2="98" y2="74"/>
+<circle class="mark mark-1" cx="87.0" cy="74.0" r="4.5"/>
+<text class="ink2" x="106" y="78">First order (Lie-Trotter)</text>
+<line class="line series-2" x1="282.0" y1="74" x2="304.0" y2="74"/>
+<rect class="mark mark-2" x="289.0" y="70.0" width="8" height="8" rx="1"/>
+<text class="ink2" x="312.0" y="78">Second order (Strang)</text>
+<line class="limit" x1="462.4" y1="74" x2="484.4" y2="74"/>
+<text class="ink2" x="492.4" y="78">limit</text>
+<circle class="ring" cx="546.4" cy="74" r="8"/>
+<text class="ink2" x="562.4" y="78">selected</text>
+<line class="grid" x1="76" y1="442.0" x2="684" y2="442.0"/>
+<text class="muted tick" x="68" y="446.0" text-anchor="end">1e-5%</text>
+<line class="grid" x1="76" y1="393.7" x2="684" y2="393.7"/>
+<text class="muted tick" x="68" y="397.7" text-anchor="end">0.0001%</text>
+<line class="grid" x1="76" y1="345.4" x2="684" y2="345.4"/>
+<text class="muted tick" x="68" y="349.4" text-anchor="end">0.001%</text>
+<line class="grid" x1="76" y1="297.1" x2="684" y2="297.1"/>
+<text class="muted tick" x="68" y="301.1" text-anchor="end">0.01%</text>
+<line class="grid" x1="76" y1="248.9" x2="684" y2="248.9"/>
+<text class="muted tick" x="68" y="252.9" text-anchor="end">0.1%</text>
+<line class="grid" x1="76" y1="200.6" x2="684" y2="200.6"/>
+<text class="muted tick" x="68" y="204.6" text-anchor="end">1%</text>
+<line class="grid" x1="76" y1="152.3" x2="684" y2="152.3"/>
+<text class="muted tick" x="68" y="156.3" text-anchor="end">10%</text>
+<line class="grid" x1="76" y1="104.0" x2="684" y2="104.0"/>
+<text class="muted tick" x="68" y="108.0" text-anchor="end">100%</text>
+<line class="grid" x1="156.2" y1="104" x2="156.2" y2="442"/>
+<text class="muted tick" x="156.2" y="458" text-anchor="middle">10</text>
+<line class="grid" x1="268.2" y1="104" x2="268.2" y2="442"/>
+<text class="muted tick" x="268.2" y="458" text-anchor="middle">20</text>
+<line class="grid" x1="416.3" y1="104" x2="416.3" y2="442"/>
+<text class="muted tick" x="416.3" y="458" text-anchor="middle">50</text>
+<line class="grid" x1="528.3" y1="104" x2="528.3" y2="442"/>
+<text class="muted tick" x="528.3" y="458" text-anchor="middle">100</text>
+<line class="grid" x1="640.2" y1="104" x2="640.2" y2="442"/>
+<text class="muted tick" x="640.2" y="458" text-anchor="middle">200</text>
+<line class="axis" x1="76" y1="442" x2="684" y2="442"/>
+<line class="axis" x1="76" y1="104" x2="76" y2="442"/>
+<text class="ink2" x="380.0" y="484" text-anchor="middle">Total logical gates (RX + RZZ, adjacent layers merged), log scale</text>
+<text class="ink2" transform="translate(18 273.0) rotate(-90)" text-anchor="middle">Infidelity 1 - |&lt;exact|Trotter&gt;|^2, log scale</text>
+<line class="limit-previous" x1="76" y1="200.6" x2="684" y2="200.6"/>
+<text class="muted" x="692" y="204.6">previous limit 1%</text>
+<line class="limit" x1="76" y1="248.9" x2="684" y2="248.9"/>
+<text class="ink2" x="692" y="252.9">limit 0.1%</text>
+<path class="line series-1" d="M98.6,110.0 L210.6,142.4 L276.1,162.4 L322.6,175.6 L358.6,185.5 L388.1,193.5 L413.0,200.2 L434.6,205.9 L453.6,210.9 L470.6,215.4 L486.0,219.5 L500.1,223.2 L513.0,226.6 L525.0,229.7 L536.1,232.6 L546.6,235.4 L556.4,237.9 L565.6,240.3 L574.3,242.6 L582.6,244.8 L590.5,246.8 L598.0,248.8 L605.2,250.6 L612.1,252.4 L618.7,254.2 L625.0,255.8 L631.1,257.4 L637.0,258.9 L642.7,260.4 L648.1,261.8 L653.4,263.2 L658.6,264.5"/>
+<path class="line series-2" d="M171.6,117.3 L251.2,180.9 L304.3,216.0 L344.1,240.6 L376.1,259.6 L402.8,275.0 L425.7,288.0 L445.7,299.3 L463.5,309.2 L479.6,318.1 L494.2,326.1 L507.6,333.4 L520.0,340.1 L531.5,346.4 L542.2,352.2 L552.2,357.6 L561.7,362.7 L570.6,367.5 L579.1,372.0 L587.2,376.3 L594.8,380.4 L602.2,384.3 L609.2,388.0 L615.9,391.6 L622.3,395.0 L628.5,398.3 L634.5,401.5 L640.2,404.5 L645.8,407.5 L651.2,410.3 L656.4,413.1 L661.4,415.8"/>
+<g><title>first order, 1 step: 7 gates (4 one-qubit + 3 two-qubit), infidelity 75.23%</title><circle class="mark mark-1" cx="98.6" cy="110.0" r="4.5"/></g>
+<g><title>first order, 2 steps: 14 gates (8 one-qubit + 6 two-qubit), infidelity 16.05%</title><circle class="mark mark-1" cx="210.6" cy="142.4" r="4.5"/></g>
+<g><title>first order, 3 steps: 21 gates (12 one-qubit + 9 two-qubit), infidelity 6.183%</title><circle class="mark mark-1" cx="276.1" cy="162.4" r="4.5"/></g>
+<g><title>first order, 4 steps: 28 gates (16 one-qubit + 12 two-qubit), infidelity 3.29%</title><circle class="mark mark-1" cx="322.6" cy="175.6" r="4.5"/></g>
+<g><title>first order, 5 steps: 35 gates (20 one-qubit + 15 two-qubit), infidelity 2.049%</title><circle class="mark mark-1" cx="358.6" cy="185.5" r="4.5"/></g>
+<g><title>first order, 6 steps: 42 gates (24 one-qubit + 18 two-qubit), infidelity 1.401%</title><circle class="mark mark-1" cx="388.1" cy="193.5" r="4.5"/></g>
+<g><title>first order, 7 steps: 49 gates (28 one-qubit + 21 two-qubit), infidelity 1.019%</title><circle class="mark mark-1" cx="413.0" cy="200.2" r="4.5"/></g>
+<g><title>first order, 8 steps: 56 gates (32 one-qubit + 24 two-qubit), infidelity 0.7752%</title><circle class="mark mark-1" cx="434.6" cy="205.9" r="4.5"/></g>
+<g><title>first order, 9 steps: 63 gates (36 one-qubit + 27 two-qubit), infidelity 0.6097%</title><circle class="mark mark-1" cx="453.6" cy="210.9" r="4.5"/></g>
+<g><title>first order, 10 steps: 70 gates (40 one-qubit + 30 two-qubit), infidelity 0.4922%</title><circle class="mark mark-1" cx="470.6" cy="215.4" r="4.5"/></g>
+<g><title>first order, 11 steps: 77 gates (44 one-qubit + 33 two-qubit), infidelity 0.4057%</title><circle class="mark mark-1" cx="486.0" cy="219.5" r="4.5"/></g>
+<g><title>first order, 12 steps: 84 gates (48 one-qubit + 36 two-qubit), infidelity 0.3402%</title><circle class="mark mark-1" cx="500.1" cy="223.2" r="4.5"/></g>
+<g><title>first order, 13 steps: 91 gates (52 one-qubit + 39 two-qubit), infidelity 0.2894%</title><circle class="mark mark-1" cx="513.0" cy="226.6" r="4.5"/></g>
+<g><title>first order, 14 steps: 98 gates (56 one-qubit + 42 two-qubit), infidelity 0.2492%</title><circle class="mark mark-1" cx="525.0" cy="229.7" r="4.5"/></g>
+<g><title>first order, 15 steps: 105 gates (60 one-qubit + 45 two-qubit), infidelity 0.2169%</title><circle class="mark mark-1" cx="536.1" cy="232.6" r="4.5"/></g>
+<g><title>first order, 16 steps: 112 gates (64 one-qubit + 48 two-qubit), infidelity 0.1904%</title><circle class="mark mark-1" cx="546.6" cy="235.4" r="4.5"/></g>
+<g><title>first order, 17 steps: 119 gates (68 one-qubit + 51 two-qubit), infidelity 0.1686%</title><circle class="mark mark-1" cx="556.4" cy="237.9" r="4.5"/></g>
+<g><title>first order, 18 steps: 126 gates (72 one-qubit + 54 two-qubit), infidelity 0.1502%</title><circle class="mark mark-1" cx="565.6" cy="240.3" r="4.5"/></g>
+<g><title>first order, 19 steps: 133 gates (76 one-qubit + 57 two-qubit), infidelity 0.1348%</title><circle class="mark mark-1" cx="574.3" cy="242.6" r="4.5"/></g>
+<g><title>first order, 20 steps: 140 gates (80 one-qubit + 60 two-qubit), infidelity 0.1216%</title><circle class="mark mark-1" cx="582.6" cy="244.8" r="4.5"/></g>
+<g><title>first order, 21 steps: 147 gates (84 one-qubit + 63 two-qubit), infidelity 0.1102%</title><circle class="mark mark-1" cx="590.5" cy="246.8" r="4.5"/></g>
+<g><title>first order, 22 steps: 154 gates (88 one-qubit + 66 two-qubit), infidelity 0.1004%</title><circle class="mark mark-1" cx="598.0" cy="248.8" r="4.5"/></g>
+<g><title>first order, 23 steps: 161 gates (92 one-qubit + 69 two-qubit), infidelity 0.09181%</title><circle class="mark mark-1" cx="605.2" cy="250.6" r="4.5"/></g>
+<g><title>first order, 24 steps: 168 gates (96 one-qubit + 72 two-qubit), infidelity 0.0843%</title><circle class="mark mark-1" cx="612.1" cy="252.4" r="4.5"/></g>
+<g><title>first order, 25 steps: 175 gates (100 one-qubit + 75 two-qubit), infidelity 0.07767%</title><circle class="mark mark-1" cx="618.7" cy="254.2" r="4.5"/></g>
+<g><title>first order, 26 steps: 182 gates (104 one-qubit + 78 two-qubit), infidelity 0.07179%</title><circle class="mark mark-1" cx="625.0" cy="255.8" r="4.5"/></g>
+<g><title>first order, 27 steps: 189 gates (108 one-qubit + 81 two-qubit), infidelity 0.06655%</title><circle class="mark mark-1" cx="631.1" cy="257.4" r="4.5"/></g>
+<g><title>first order, 28 steps: 196 gates (112 one-qubit + 84 two-qubit), infidelity 0.06187%</title><circle class="mark mark-1" cx="637.0" cy="258.9" r="4.5"/></g>
+<g><title>first order, 29 steps: 203 gates (116 one-qubit + 87 two-qubit), infidelity 0.05767%</title><circle class="mark mark-1" cx="642.7" cy="260.4" r="4.5"/></g>
+<g><title>first order, 30 steps: 210 gates (120 one-qubit + 90 two-qubit), infidelity 0.05388%</title><circle class="mark mark-1" cx="648.1" cy="261.8" r="4.5"/></g>
+<g><title>first order, 31 steps: 217 gates (124 one-qubit + 93 two-qubit), infidelity 0.05045%</title><circle class="mark mark-1" cx="653.4" cy="263.2" r="4.5"/></g>
+<g><title>first order, 32 steps: 224 gates (128 one-qubit + 96 two-qubit), infidelity 0.04734%</title><circle class="mark mark-1" cx="658.6" cy="264.5" r="4.5"/></g>
+<g><title>second order, 1 step: 11 gates (8 one-qubit + 3 two-qubit), infidelity 52.95%</title><rect class="mark mark-2" x="167.6" y="113.3" width="8" height="8" rx="1"/></g>
+<g><title>second order, 2 steps: 18 gates (12 one-qubit + 6 two-qubit), infidelity 2.559%</title><rect class="mark mark-2" x="247.2" y="176.9" width="8" height="8" rx="1"/></g>
+<g><title>second order, 3 steps: 25 gates (16 one-qubit + 9 two-qubit), infidelity 0.4793%</title><rect class="mark mark-2" x="300.3" y="212.0" width="8" height="8" rx="1"/></g>
+<g><title>second order, 4 steps: 32 gates (20 one-qubit + 12 two-qubit), infidelity 0.148%</title><rect class="mark mark-2" x="340.1" y="236.6" width="8" height="8" rx="1"/></g>
+<g><title>second order, 5 steps: 39 gates (24 one-qubit + 15 two-qubit), infidelity 0.05993%</title><rect class="mark mark-2" x="372.1" y="255.6" width="8" height="8" rx="1"/></g>
+<g><title>second order, 6 steps: 46 gates (28 one-qubit + 18 two-qubit), infidelity 0.02871%</title><rect class="mark mark-2" x="398.8" y="271.0" width="8" height="8" rx="1"/></g>
+<g><title>second order, 7 steps: 53 gates (32 one-qubit + 21 two-qubit), infidelity 0.01544%</title><rect class="mark mark-2" x="421.7" y="284.0" width="8" height="8" rx="1"/></g>
+<g><title>second order, 8 steps: 60 gates (36 one-qubit + 24 two-qubit), infidelity 0.009024%</title><rect class="mark mark-2" x="441.7" y="295.3" width="8" height="8" rx="1"/></g>
+<g><title>second order, 9 steps: 67 gates (40 one-qubit + 27 two-qubit), infidelity 0.005623%</title><rect class="mark mark-2" x="459.5" y="305.2" width="8" height="8" rx="1"/></g>
+<g><title>second order, 10 steps: 74 gates (44 one-qubit + 30 two-qubit), infidelity 0.003685%</title><rect class="mark mark-2" x="475.6" y="314.1" width="8" height="8" rx="1"/></g>
+<g><title>second order, 11 steps: 81 gates (48 one-qubit + 33 two-qubit), infidelity 0.002514%</title><rect class="mark mark-2" x="490.2" y="322.1" width="8" height="8" rx="1"/></g>
+<g><title>second order, 12 steps: 88 gates (52 one-qubit + 36 two-qubit), infidelity 0.001774%</title><rect class="mark mark-2" x="503.6" y="329.4" width="8" height="8" rx="1"/></g>
+<g><title>second order, 13 steps: 95 gates (56 one-qubit + 39 two-qubit), infidelity 0.001287%</title><rect class="mark mark-2" x="516.0" y="336.1" width="8" height="8" rx="1"/></g>
+<g><title>second order, 14 steps: 102 gates (60 one-qubit + 42 two-qubit), infidelity 0.0009565%</title><rect class="mark mark-2" x="527.5" y="342.4" width="8" height="8" rx="1"/></g>
+<g><title>second order, 15 steps: 109 gates (64 one-qubit + 45 two-qubit), infidelity 0.0007256%</title><rect class="mark mark-2" x="538.2" y="348.2" width="8" height="8" rx="1"/></g>
+<g><title>second order, 16 steps: 116 gates (68 one-qubit + 48 two-qubit), infidelity 0.0005603%</title><rect class="mark mark-2" x="548.2" y="353.6" width="8" height="8" rx="1"/></g>
+<g><title>second order, 17 steps: 123 gates (72 one-qubit + 51 two-qubit), infidelity 0.0004396%</title><rect class="mark mark-2" x="557.7" y="358.7" width="8" height="8" rx="1"/></g>
+<g><title>second order, 18 steps: 130 gates (76 one-qubit + 54 two-qubit), infidelity 0.0003496%</title><rect class="mark mark-2" x="566.6" y="363.5" width="8" height="8" rx="1"/></g>
+<g><title>second order, 19 steps: 137 gates (80 one-qubit + 57 two-qubit), infidelity 0.0002816%</title><rect class="mark mark-2" x="575.1" y="368.0" width="8" height="8" rx="1"/></g>
+<g><title>second order, 20 steps: 144 gates (84 one-qubit + 60 two-qubit), infidelity 0.0002293%</title><rect class="mark mark-2" x="583.2" y="372.3" width="8" height="8" rx="1"/></g>
+<g><title>second order, 21 steps: 151 gates (88 one-qubit + 63 two-qubit), infidelity 0.0001886%</title><rect class="mark mark-2" x="590.8" y="376.4" width="8" height="8" rx="1"/></g>
+<g><title>second order, 22 steps: 158 gates (92 one-qubit + 66 two-qubit), infidelity 0.0001566%</title><rect class="mark mark-2" x="598.2" y="380.3" width="8" height="8" rx="1"/></g>
+<g><title>second order, 23 steps: 165 gates (96 one-qubit + 69 two-qubit), infidelity 0.0001311%</title><rect class="mark mark-2" x="605.2" y="384.0" width="8" height="8" rx="1"/></g>
+<g><title>second order, 24 steps: 172 gates (100 one-qubit + 72 two-qubit), infidelity 0.0001105%</title><rect class="mark mark-2" x="611.9" y="387.6" width="8" height="8" rx="1"/></g>
+<g><title>second order, 25 steps: 179 gates (104 one-qubit + 75 two-qubit), infidelity 9.389e-05%</title><rect class="mark mark-2" x="618.3" y="391.0" width="8" height="8" rx="1"/></g>
+<g><title>second order, 26 steps: 186 gates (108 one-qubit + 78 two-qubit), infidelity 8.025e-05%</title><rect class="mark mark-2" x="624.5" y="394.3" width="8" height="8" rx="1"/></g>
+<g><title>second order, 27 steps: 193 gates (112 one-qubit + 81 two-qubit), infidelity 6.9e-05%</title><rect class="mark mark-2" x="630.5" y="397.5" width="8" height="8" rx="1"/></g>
+<g><title>second order, 28 steps: 200 gates (116 one-qubit + 84 two-qubit), infidelity 5.966e-05%</title><rect class="mark mark-2" x="636.2" y="400.5" width="8" height="8" rx="1"/></g>
+<g><title>second order, 29 steps: 207 gates (120 one-qubit + 87 two-qubit), infidelity 5.184e-05%</title><rect class="mark mark-2" x="641.8" y="403.5" width="8" height="8" rx="1"/></g>
+<g><title>second order, 30 steps: 214 gates (124 one-qubit + 90 two-qubit), infidelity 4.526e-05%</title><rect class="mark mark-2" x="647.2" y="406.3" width="8" height="8" rx="1"/></g>
+<g><title>second order, 31 steps: 221 gates (128 one-qubit + 93 two-qubit), infidelity 3.97e-05%</title><rect class="mark mark-2" x="652.4" y="409.1" width="8" height="8" rx="1"/></g>
+<g><title>second order, 32 steps: 228 gates (132 one-qubit + 96 two-qubit), infidelity 3.496e-05%</title><rect class="mark mark-2" x="657.4" y="411.8" width="8" height="8" rx="1"/></g>
+<text class="ink2" x="668.6" y="268.5">first order</text>
+<text class="ink2" x="671.4" y="419.8">second order</text>
+<circle class="ring-previous" cx="304.3" cy="216.0" r="9"/>
+<text class="muted" x="290.3" y="240.0" text-anchor="end">previous: 3 steps, 25 gates</text>
+<circle class="ring" cx="376.1" cy="259.6" r="9"/>
+<text class="ink" x="362.1" y="283.6" text-anchor="end">selected: 5 steps, 39 gates</text>
+</svg>
