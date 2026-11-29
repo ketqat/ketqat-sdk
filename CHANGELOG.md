@@ -29,6 +29,37 @@ Briefly: 0.3.0 was overtaken, before publication, by a removed module and new ca
 that need this package (a minor bump under 0.x), and 1.0.0 promises API stability that a contract
 with one internal consumer and no external feedback has no evidence it can keep.
 
+### Added — KetQat Lab
+
+- **KetQat Lab** ([#309](https://github.com/ketqat/ketqat-sdk/issues/309)): run several candidates
+  under identical conditions on this machine, choose from what was measured, and continue from
+  the saved experiment. The first kind, `trotter-order-comparison`, measures first- and
+  second-order product formulas for the transverse-field Ising chain over a step range and
+  recommends the candidate with the fewest logical gates among those with infidelity
+  `1 - |<psi_exact|psi_trotter>|^2 <= max_error`, compared on the unrounded value. Reference:
+  [`docs/lab.md`](docs/lab.md).
+- `ketqat lab compare | create | branch | show | list | export | reproduce`, and
+  `ketqat_runner.lab` in Python. Experiments are saved under `$KETQAT_HOME/lab/experiments`
+  (`ketqat.lab.experiment/v1`); a final record is never rewritten, a follow-up names its parent
+  and its changes, and measurements are reused only when the physics, definitions, versions and
+  precision match. `complete`, `partial` and `failed` are distinct statuses, as are the outcomes
+  `selected`, `no_eligible_candidate` and `not_evaluated`; completed and planned counts are
+  always reported, and a recommendation claims only "among the completed candidates".
+- **A logical gate count for the Trotter circuits**, which the catalog product does not report:
+  one `RX` per qubit and one `RZZ` per bond per layer, zero-angle gates omitted, adjacent layers
+  of the same gate merged by default (`merge_adjacent_layers`), total and one-/two-qubit
+  breakdown. Counted from the gate sequence that is simulated, which must agree with the
+  product's own evolution for every candidate, and tested against hand-derived closed forms,
+  dense Pauli matrices and the TypeScript engine reading the exported OpenQASM 3. It is not a
+  hardware cost: no routing, native-gate decomposition or noise. The
+  `trotter-ising-dynamics` product, its results and its hashes are unchanged.
+- **`ketqat-mcp --lab`**: six Lab tools (`lab_create_experiment`, `lab_branch_experiment`,
+  `lab_get_experiment`, `lab_list_experiments`, `lab_export_experiment`,
+  `lab_reproduce_experiment`) in `src/mcp/lab.ts`. They run `ketqat lab ... --json` from the
+  Python package, so the CLI and MCP are one implementation. Without `--lab` the server lists
+  and serves exactly its ten read-only tools; Lab tools declare what they write and advertise
+  `readOnlyHint: false` unless they only read. No hashed payload, schema or existing tool changed.
+
 ### Changed — every catalog product is free and open source (0.4.0)
 
 - **All KetQat SDK algorithms and software products are free and open source**

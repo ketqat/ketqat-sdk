@@ -94,6 +94,78 @@ refused with a non-zero exit; nothing falls back to demo data.
   sends it only after you confirm. Parameters, inputs, results, file paths and
   environment are never sent.
 
+## KetQat Lab: ask your AI agent for an experiment
+
+KetQat Lab runs several candidates under identical conditions on your machine,
+chooses a setting from what was measured, and saves the experiment so the next
+question can continue from it. Free, local numerical simulation: no account, no
+external LLM API, no QPU, no cloud. Full reference: [`docs/lab.md`](docs/lab.md).
+
+**1. Install** the Python package into a clean virtual environment (Python 3.10+):
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install "ketqat[algorithms] @ git+https://github.com/ketqat/ketqat-sdk@<commit>#subdirectory=python"
+```
+
+**2. Register the Lab tools with Claude Code** (Node.js 22+). `ketqat-mcp` serves
+read-only tools by default; `--lab` adds the Lab tools, which save experiments
+under `KETQAT_HOME` (default `~/.ketqat`) and nothing else:
+
+```bash
+claude mcp add ketqat-lab \
+  -e KETQAT_PYTHON="$PWD/.venv/bin/python" \
+  -- npx -y --package=https://github.com/ketqat/ketqat-sdk/archive/<commit>.tar.gz ketqat-mcp --lab
+
+claude mcp list    # ketqat-lab: ... ✔ Connected
+```
+
+Use the same full commit SHA in both places. Write `--package=`, not `-p`: Claude
+Code reads `-p` as its own flag. Registration and connection were checked with
+Claude Code 2.1.197; the two requests below were checked end to end through the
+official MCP client, not yet as a conversation in Claude Code
+([details](docs/lab.md#use-it-from-claude-code)).
+
+**3. Ask**, in your own words:
+
+> On a 4-qubit Ising model, compare first- and second-order Trotter. Among the
+> settings whose error against the exact solution is within 1%, find the one with
+> the fewest logical gates, within 5 minutes. Show why you chose it, a comparison
+> figure, and how to run it again locally.
+
+> Same model, but within 0.1%: what changes? Show it next to the previous one.
+
+The answer leads with the recommended order, step count, measured error and gate
+count; then how the runner-up differs and which candidates were examined. The
+second request continues from the saved experiment, so nobody has to remember a
+command or the earlier parameters. Measured on the 64 candidates of that demo:
+
+| Limit | Selected | Infidelity | Logical gates (1-qubit + 2-qubit) |
+|---|---|---:|---:|
+| 1% | second order, 3 steps | 0.4793% | 25 (16 + 9) |
+| 0.1% | second order, 5 steps | 0.05993% | 39 (24 + 15) |
+
+"Fewest" means among the candidates that were measured. The gate count is a
+logical one, RX and RZZ counted once each with adjacent layers merged; it has no
+hardware routing, native-gate decomposition or noise in it
+([definition](docs/lab.md#what-the-gate-count-means)).
+
+**4. Open saved results**, with or without an agent:
+
+```bash
+ketqat lab list                                   # every experiment, newest first
+ketqat lab show latest                            # recommendation, reason, definitions, file paths
+ketqat lab export latest --output ./lab-export    # experiment.json, candidates.json, comparison.md, figure.svg, rerun.sh
+ketqat lab reproduce latest                       # run it again and compare with the saved measurements
+```
+
+The same experiment from a terminal:
+
+```bash
+ketqat lab compare trotter-orders --qubits 4 --orders 1,2 --steps 1:32 --max-error 0.01 --time-budget 300
+ketqat lab branch latest --set max_error=0.001
+```
+
 ## Also in this SDK
 
 **Qiskit regression checks** remain a supported feature: compare circuit changes

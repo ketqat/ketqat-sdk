@@ -49,10 +49,12 @@ CI splits Node and Python jobs, installs the real QEC dependencies, validates np
 - `src/compatibility/` -- run comparison rules
 - `src/client/` -- typed REST client, including `client.execution` for the sandboxed job queue
 - `src/mcp/index.ts` -- read-only MCP tools; `src/mcp/execution.ts` -- the mutating ones, kept apart on purpose
+- `src/mcp/lab.ts` -- KetQat Lab tools, served only by `ketqat-mcp --lab`; each runs the Python `ketqat lab` CLI and declares what it writes
 - `src/demo/` -- demo fixtures, all marked `is_demo: true`
 - `python/src/ketqat_runner/` -- CLI, runner, hashing, validation, environment capture
 - `catalog/` -- product schema, one definition per product, generated `catalog.json` (also exported by the npm package)
 - `python/src/ketqat_runner/catalog/` -- loader, parameter checks, run records, CLI, every product's implementation (`products/`, including the four former Pro products as subpackages), and the generated packaged copy (`data/`). The Pro entitlement/bundle code (`pro/`) was removed in 0.4.0
+- `python/src/ketqat_runner/lab/` -- KetQat Lab: gate sequences and counting, the comparison run, selection, the experiment store, exports and `ketqat lab` (reference: [`docs/lab.md`](docs/lab.md))
 - `fixtures/reproducibility/` -- cross-language hash parity fixtures
 - `dist/` -- **committed on purpose** so that exact GitHub source-tarball dependencies work for `ketqat-web`. Rebuild and commit it when source changes.
 
@@ -88,6 +90,8 @@ This is the repository's most load-bearing behavior. `src/reproducibility/index.
 The CLI's `job` commands and the MCP execution tools **enqueue; they never execute**. A surface that ran a circuit locally and uploaded the answer would produce a registry record with no audit trail and no enforced limits, indistinguishable from one the worker produced.
 
 `src/mcp/index.ts` is entirely `readOnly: true`, and that annotation is only meaningful if a mutating tool cannot join the list by accident. Mutating tools therefore live in `src/mcp/execution.ts`, behind their own type and their own list function, so "what can this MCP server change?" is answered by one short file.
+
+KetQat Lab is the one surface that does compute locally, and it is kept apart for that reason. Its tools live in `src/mcp/lab.ts`, are not in `MCP_TOOLS`, and are served only when the server is started with `--lab`; without the flag the tool list and every `readOnlyHint` are unchanged, and `tests/mcp-lab.test.mjs` pins both lists by name. A Lab tool computes nothing in Node: it runs `ketqat lab ... --json` and relays the result, so the CLI and MCP cannot drift apart. What it produces is a local experiment record under `KETQAT_HOME`, never a registry record. Each tool's `sideEffects` says what it writes, and the manifest's annotations are derived from that declaration rather than written beside it.
 
 `submit_execution_job` refuses unless `confirmed: true`, and `confirmed` **defaults to false** -- a model that omits the field must not thereby submit. The refusal carries operation, qubits, shots, execution class, and any conversion loss, because a confirmation prompt that omits the cost is not a confirmation.
 
