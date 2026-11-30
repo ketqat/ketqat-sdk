@@ -12,9 +12,9 @@ telemetry. See `docs/catalog.md`.
 Since 2026-11-23 (SDK 0.4.0, ketqat-planning#158) there is no software Pro
 tier: the four products formerly delivered as signed KetQat Pro bundles under a
 time-limited entitlement were relicensed by the owner and ship here as 1.1.0,
-identical to their 1.0.0. Educational payments belong to KetQat Academy in
-`ketqat-web`; KetQat Academy Pro is a separate subscription and is never
-required for SDK functionality. Do not reintroduce a paywall, entitlement,
+identical to their 1.0.0. Nothing in KetQat is sold: KetQat Commons (formerly
+KetQat Academy) in `ketqat-web` is free too, and the planned Academy Pro
+subscription was withdrawn before any sale (ADR 0019). Do not reintroduce a paywall, entitlement,
 license key or account requirement into the SDK.
 
 "Officially provided by KetQat" must never imply KetQat invented a method. Every

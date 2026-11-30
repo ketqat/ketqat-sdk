@@ -110,7 +110,7 @@ Report vulnerabilities through `SECURITY.md`. The SDK holds no long-lived secret
 - Do not execute arbitrary uploaded code. Catalog products run only code shipped in this package; nothing is downloaded and executed.
 - Do not store provider credentials.
 - The SDK does not authenticate users. The API token is read from the environment and never written to disk, and the SDK writes no credential-like file. (Before 0.4.0 it cached a short-lived Pro entitlement token at `$KETQAT_HOME/pro/entitlement.token`; 0.4.0 neither reads nor deletes it.) Keep it that way.
-- Catalog runs never import entitlement or network code (`python/tests/test_catalog.py` checks the module graph after runs of every product, and after `ketqat pro`). Never reintroduce a paywall, entitlement or account requirement into the SDK; educational payments (KetQat Academy) live in `ketqat-web`.
+- Catalog runs never import entitlement or network code (`python/tests/test_catalog.py` checks the module graph after runs of every product, and after `ketqat pro`). Never reintroduce a paywall, entitlement or account requirement into the SDK. Nothing in KetQat is sold: KetQat Commons (formerly KetQat Academy) in `ketqat-web` is free as well.
 
 ## Boundary
 

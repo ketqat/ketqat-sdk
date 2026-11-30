@@ -84,8 +84,8 @@ with one internal consumer and no external feedback has no evidence it can keep.
   from this package with no account, entitlement, network access or telemetry, and the
   import-graph test now covers runs of the four former Pro products (1.0.0 and 1.1.0).
   `ketqat pro login|status|install` are deprecated no-ops: they print that every product is
-  free and open source, that nothing needs to be installed or unlocked, and that KetQat Academy
-  Pro is a separate educational subscription not required for any SDK functionality, then exit
+  free and open source, that nothing needs to be installed or unlocked, and that nothing in
+  KetQat is sold (KetQat Commons, formerly Academy, is free too), then exit
   0 without contacting a server or touching a file. `ketqat_runner.catalog.pro` (entitlement
   tokens, Ed25519 signing keys, bundle download and verification) is removed, as is its test
   file; nothing needed it to read historical data. Files an earlier SDK cached under
