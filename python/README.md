@@ -4,8 +4,8 @@ Run official [KetQat](https://ketqat.com) catalog products on your own machine:
 quantum algorithms, quantum error correction and quantum information. All
 KetQat SDK algorithms and software products are free and open source
 (Apache-2.0): they need no account, no payment and no login, and send no
-telemetry. KetQat Academy Pro is a separate educational subscription on
-ketqat.com and is not required for any SDK functionality. Every product
+telemetry. Nothing in KetQat is sold; KetQat Commons (ketqat.com/commons), the
+knowledge base and learning paths built on this SDK, is free too. Every product
 states its origin, upstream open-source projects, references, license and
 contributors; "official" never means KetQat invented the method.
 

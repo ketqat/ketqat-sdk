@@ -15,8 +15,9 @@ it. It never means KetQat invented the method. Every definition carries an
 **All KetQat SDK algorithms and software products are free and open source.**
 Every product below is Apache-2.0 code in this repository and runs from the
 installed `ketqat` package with no account, payment, login, entitlement,
-network access or telemetry. KetQat Academy Pro is a separate educational
-subscription on ketqat.com; it is not required for any SDK functionality.
+network access or telemetry. Nothing in KetQat is sold;
+[KetQat Commons](https://ketqat.com/commons), the knowledge base and learning
+paths built on this SDK, is free as well.
 
 ## Products
 

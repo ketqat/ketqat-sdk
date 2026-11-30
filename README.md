@@ -11,9 +11,9 @@ then install and run it locally with this SDK.
 **All KetQat SDK algorithms and software products are free and open source.**
 Every catalog product is Apache-2.0 code in this repository: no payment, login,
 entitlement or telemetry. No account, QPU or upload is required: your
-parameters, inputs and results stay on your machine. KetQat Academy Pro is a
-separate educational subscription on ketqat.com; it is not required for any SDK
-functionality.
+parameters, inputs and results stay on your machine. Nothing in KetQat is sold:
+[KetQat Commons](https://ketqat.com/commons), the knowledge base and learning
+paths that use this SDK, is free as well.
 
 "Officially provided by KetQat" means KetQat selected, implemented or integrated,
 validated and maintains the product. It never means KetQat invented the method.

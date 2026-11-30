@@ -451,7 +451,8 @@ def test_cli_pro_commands_are_deprecated_no_ops(tmp_path) -> None:
         completed = _cli(*args, env={"KETQAT_HOME": str(home), "KETQAT_API_TOKEN": "kq_not_used"})
         assert completed.returncode == 0, completed.stderr
         assert "free and open source" in completed.stdout
-        assert "KetQat Academy Pro is a separate educational subscription" in completed.stdout
+        assert "Nothing in KetQat is sold" in completed.stdout
+        assert "subscription" not in completed.stdout
         assert "kq_not_used" not in completed.stdout + completed.stderr
     assert not home.exists(), "a deprecated pro command must not write anything"
     assert "ketqat catalog install quantum-channel-analysis" in completed.stdout
