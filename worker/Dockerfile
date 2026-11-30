@@ -105,7 +105,7 @@ RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 # flags and a patched, digest-pinned toolchain. go.sum verifies every module.
 # Remove this stage once the pinned base image ships an emulator built with a
 # patched Go; the Trivy gate in ci.yml says when.
-FROM golang:1.26.10-bookworm@sha256:23ce71337b726608afb1bc00986e630a05034a87a87ea1fc2cd1ae5cf33387eb AS lambda-rie
+FROM golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS lambda-rie
 ARG RIE_COMMIT=c622c06822a4e5390cc71f29df37594646b10700
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-mod=readonly
 WORKDIR /src
